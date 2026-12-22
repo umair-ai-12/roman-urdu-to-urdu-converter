@@ -1,7 +1,9 @@
 
 import re
+import html
 import streamlit as st
 import torch
+
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 # ---------------- PAGE CONFIG ----------------
@@ -77,6 +79,7 @@ st.markdown("""
     font-size: 25px;
     direction: rtl;
     text-align: right;
+    overflow-wrap: anywhere;
 }
 .stTextArea textarea {
     border-radius: 12px !important;
@@ -121,8 +124,10 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ---------------- PROJECT INFORMATION ----------------
-st.markdown('<div class="section-title">🎓 Project Information</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">🎓 Project Information</div>',
+    unsafe_allow_html=True
+)
 
 st.markdown("""
 <div class="project-card">
@@ -158,21 +163,24 @@ st.markdown("""
 # ---------------- MODEL ----------------
 MODEL_ID = "narjisb99/qwen3-0.6b-roman-urdu-to-urdu"
 
-@st.cache_resource
+@st.cache_resource(show_spinner=False)
 def load_model():
+
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 
-    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
-
+    # Streamlit Cloud CPU configuration
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID,
-        torch_dtype=dtype,
-        device_map="auto"
+        dtype=torch.float16,
+        device_map={"": "cpu"},
+        low_cpu_mem_usage=True
     )
+
     model.eval()
+
     return tokenizer, model
 
-# ---------------- DICTIONARY ----------------
+# ---------------- TECHNICAL DICTIONARY ----------------
 TECHNICAL_DICTIONARY = {
     "artificial intelligence": "آرٹیفیشل انٹیلیجنس",
     "machine learning": "مشین لرننگ",
@@ -204,7 +212,10 @@ def roman_to_urdu(text, tokenizer, model):
     messages = [
         {
             "role": "system",
-            "content": "Convert the Roman Urdu text into Urdu script. Return only the Urdu text, with no explanation."
+            "content": (
+                "Convert the Roman Urdu text into Urdu script. "
+                "Return only the Urdu text, with no explanation."
+            )
         },
         {
             "role": "user",
@@ -219,13 +230,20 @@ def roman_to_urdu(text, tokenizer, model):
         return_dict=True,
         return_tensors="pt",
         enable_thinking=False
-    ).to(model.device)
+    )
+
+    # Keep inputs on CPU
+    inputs = {
+        key: value.to("cpu")
+        for key, value in inputs.items()
+    }
 
     with torch.inference_mode():
         outputs = model.generate(
             **inputs,
             max_new_tokens=128,
-            do_sample=False
+            do_sample=False,
+            use_cache=True
         )
 
     result = tokenizer.decode(
@@ -241,6 +259,7 @@ def hybrid_roman_to_urdu(text, tokenizer, model):
     temp_text = text
 
     for term in sorted(TECHNICAL_DICTIONARY, key=len, reverse=True):
+
         pattern = r"(?<!\w)" + re.escape(term) + r"(?!\w)"
 
         temp_text = re.sub(
@@ -278,17 +297,22 @@ if "urdu_output" not in st.session_state:
 if "roman_input" not in st.session_state:
     st.session_state.roman_input = ""
 
+
 def clear_fields():
     st.session_state.roman_input = ""
     st.session_state.urdu_output = ""
 
+
 # ---------------- CONVERTER UI ----------------
-st.markdown('<div class="section-title">✨ Roman Urdu Converter</div>',
-            unsafe_allow_html=True)
+st.markdown(
+    '<div class="section-title">✨ Roman Urdu Converter</div>',
+    unsafe_allow_html=True
+)
 
 col1, col2 = st.columns(2, gap="large")
 
 with col1:
+
     st.subheader("✍️ Enter Roman Urdu Text")
 
     user_input = st.text_area(
@@ -300,10 +324,17 @@ with col1:
     )
 
 with col2:
+
     st.subheader("🌟 Converted Urdu Text")
 
+    safe_output = html.escape(
+        st.session_state.urdu_output
+    )
+
     st.markdown(
-        f'<div class="urdu-box">{st.session_state.urdu_output if st.session_state.urdu_output else "یہاں اردو متن ظاہر ہوگا۔"}</div>',
+        f'<div class="urdu-box">'
+        f'{safe_output if safe_output else "یہاں اردو متن ظاہر ہوگا۔"}'
+        f'</div>',
         unsafe_allow_html=True
     )
 
@@ -312,6 +343,7 @@ st.write("")
 btn1, btn2, btn3 = st.columns([2, 1, 2])
 
 with btn1:
+
     convert_clicked = st.button(
         "🔄 Convert to Urdu",
         use_container_width=True,
@@ -319,6 +351,7 @@ with btn1:
     )
 
 with btn2:
+
     st.button(
         "🗑️ Clear",
         use_container_width=True,
@@ -326,6 +359,7 @@ with btn2:
     )
 
 with btn3:
+
     st.download_button(
         "⬇️ Download Result",
         data=st.session_state.urdu_output,
@@ -335,24 +369,40 @@ with btn3:
         disabled=not bool(st.session_state.urdu_output)
     )
 
+# ---------------- CONVERSION ACTION ----------------
 if convert_clicked:
+
     if not user_input.strip():
+
         st.warning("Please enter Roman Urdu text first.")
 
     else:
+
         try:
-            with st.spinner("Loading AI model and converting text..."):
+
+            with st.spinner(
+                "Loading AI model and converting text..."
+            ):
+
                 tokenizer, model = load_model()
+
                 output = hybrid_roman_to_urdu(
-                    user_input, tokenizer, model
+                    user_input,
+                    tokenizer,
+                    model
                 )
+
                 st.session_state.urdu_output = output
 
             st.success("Conversion completed successfully!")
+
             st.rerun()
 
         except Exception as e:
-            st.error(f"An error occurred: {e}")
+
+            st.error(
+                f"An error occurred: {type(e).__name__}: {e}"
+            )
 
 # ---------------- FOOTER ----------------
 st.markdown("""
