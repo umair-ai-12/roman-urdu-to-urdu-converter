@@ -1,4 +1,3 @@
-```python
 import re
 import html
 import streamlit as st
@@ -577,4 +576,3 @@ st.markdown("""
 
 </div>
 """, unsafe_allow_html=True)
-```
