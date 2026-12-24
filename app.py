@@ -417,9 +417,10 @@ if convert_clicked:
 
             st.rerun()
 
-        except Exception as e:
+except Exception as e:
 
             st.error(f"An error occurred: {e}")
+            st.exception(e)
 
 
 # ---------------- FOOTER ----------------
