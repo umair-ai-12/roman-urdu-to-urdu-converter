@@ -461,7 +461,7 @@ col1, col2 = st.columns(2, gap="large")
 with col1:
 
     st.markdown(
-        '<h3 style="color:#B22222 !important; font-weight:900; font-size:25px;">✍️ Enter Roman Urdu Text</h3>',
+        '<h3 style="color:#123B65 !important; -webkit-text-fill-color:#123B65; font-weight:900; font-size:25px;">✍️ Enter Roman Urdu Text</h3>',
         unsafe_allow_html=True
     )
 
@@ -477,7 +477,7 @@ with col1:
 with col2:
 
     st.markdown(
-        '<h3 style="color:#B22222 !important; font-weight:900; font-size:25px;">🌟 Converted Urdu Text</h3>',
+        '<h3 style="color:#123B65 !important; -webkit-text-fill-color:#123B65; font-weight:900; font-size:25px;">🌟 Converted Urdu Text</h3>',
         unsafe_allow_html=True
     )
 
