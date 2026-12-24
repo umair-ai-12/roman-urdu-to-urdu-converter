@@ -153,7 +153,7 @@ def roman_to_urdu(text, tokenizer, model):
 
 # ---------------- CUSTOM DESIGN ----------------
 
-st.markdown("""
+st.html("""
 <style>
 
 /* MAIN BACKGROUND */
@@ -172,46 +172,30 @@ st.markdown("""
 /* PROJECT HEADER */
 
 .hero {
-    background: linear-gradient(120deg, #002f26, #00634c);
-    padding: 42px 25px;
-    border-radius: 22px;
+    background: linear-gradient(120deg, #003d32, #00634c);
+    padding: 35px 25px;
+    border-radius: 20px;
     text-align: center;
     color: #ffffff;
-    border-bottom: 5px solid #d9ae45;
-    margin-bottom: 28px;
-    box-shadow: 0 7px 20px rgba(0, 61, 50, 0.18);
+    border-bottom: 4px solid #d9ae45;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.15);
 }
 
 .hero h1 {
     color: #ffffff !important;
-    font-size: 42px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
+    font-size: 38px;
+    font-weight: bold;
 }
 
 .hero p {
     color: #f3e5b5 !important;
-    font-size: 18px;
-    font-weight: 500;
+    font-size: 17px;
 }
 
 .hero h2 {
     color: #f3d77b !important;
-    font-size: 30px;
-    margin-top: 18px;
-}
-
-
-/* SECTION TITLE */
-
-.section-title {
-    background: linear-gradient(90deg, #004b3b, #08765a);
-    color: #ffffff !important;
-    padding: 14px 20px;
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 18px;
+    margin-top: 15px;
 }
 
 
@@ -220,25 +204,33 @@ st.markdown("""
 .project-card {
     background: #ffffff;
     border: 1px solid #c9d4cc;
-    border-left: 5px solid #087052;
-    border-radius: 16px;
-    padding: 26px;
-    margin-bottom: 28px;
-    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.09);
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 61, 50, 0.07);
+}
+
+.section-title {
+    background: linear-gradient(90deg, #004b3b, #08765a);
+    color: #ffffff !important;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
 }
 
 .info-label {
-    color: #00634c !important;
-    font-weight: 800;
+    color: #087052 !important;
+    font-weight: bold;
     font-size: 16px;
-    margin-bottom: 5px;
 }
 
 .info-value {
     color: #172c27 !important;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 18px;
-    margin-bottom: 17px;
+    margin-bottom: 14px;
 }
 
 
@@ -344,22 +336,20 @@ st.markdown("""
 /* DEVELOPER FOOTER */
 
 .footer {
-    background: linear-gradient(120deg, #002f26, #00634c);
+    background: linear-gradient(120deg, #003d32, #00634c);
     color: #ffffff !important;
-    padding: 28px 20px;
-    border-radius: 16px;
+    padding: 22px;
+    border-radius: 12px;
     text-align: center;
-    margin-top: 35px;
-    border-top: 4px solid #d9ae45;
+    margin-top: 30px;
+    border-top: 3px solid #d9ae45;
     font-size: 17px;
+    line-height: 1.8;
     font-weight: 600;
-    line-height: 2;
-    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.15);
 }
 
 .footer i {
     color: #f3d77b !important;
-    font-size: 16px;
 }
 
 
@@ -394,13 +384,14 @@ st.markdown("""
 }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 # ---------------- PROJECT HEADER ----------------
 
-st.markdown("""
+st.html("""
 <div class="hero">
+
     <h1>Roman Urdu to Urdu Converter</h1>
 
     <p>Convert Roman Urdu Text into Beautiful Urdu Script</p>
@@ -419,24 +410,22 @@ st.markdown("""
     <h2>اردو</h2>
 
     <p>Islamia University of Bahawalpur</p>
+
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ---------------- PROJECT INFORMATION ----------------
 
-st.markdown(
-    '<div class="section-title">🎓 Project Information</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="section-title">🎓 Project Information</div>
 
-st.markdown("""
 <div class="project-card">
 
     <div style="
         display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-        gap:20px;">
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        gap:15px;">
 
         <div>
             <div class="info-label">👤 Student Name</div>
@@ -444,7 +433,7 @@ st.markdown("""
         </div>
 
         <div>
-            <div class="info-label">🆔 Registration Number</div>
+            <div class="info-label"># Registration Number</div>
             <div class="info-value">F24BARIN1M01151</div>
         </div>
 
@@ -460,13 +449,13 @@ st.markdown("""
 
     </div>
 
-    <hr style="border:1px solid #dce5df; margin:15px 0;">
+    <hr style="border:1px solid #dce5df;">
 
     <div class="info-label">📚 Subject</div>
     <div class="info-value">Natural Language Processing (NLP)</div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ---------------- SESSION STATE ----------------
@@ -485,20 +474,22 @@ def clear_fields():
 
 # ---------------- CONVERTER UI ----------------
 
-st.markdown(
-    '<div class="section-title">✨ Roman Urdu Converter</div>',
-    unsafe_allow_html=True
-)
+st.html("""
+<div class="section-title">
+    ✨ Roman Urdu Converter
+</div>
+""")
 
 col1, col2 = st.columns(2, gap="large")
 
 
 with col1:
 
-    st.markdown(
-        '<div class="converter-heading">✍️ Enter Roman Urdu Text</div>',
-        unsafe_allow_html=True
-    )
+    st.html("""
+    <div class="converter-heading">
+        ✍️ Enter Roman Urdu Text
+    </div>
+    """)
 
     user_input = st.text_area(
         "Roman Urdu Input",
@@ -511,18 +502,18 @@ with col1:
 
 with col2:
 
-    st.markdown(
-        '<div class="converter-heading">🌟 Converted Urdu Text</div>',
-        unsafe_allow_html=True
-    )
+    st.html("""
+    <div class="converter-heading">
+        🌟 Converted Urdu Text
+    </div>
+    """)
 
     safe_output = html.escape(
         st.session_state.urdu_output
     )
 
-    st.markdown(
-        f'<div class="urdu-box">{safe_output if safe_output else "یہاں اردو متن ظاہر ہوگا۔"}</div>',
-        unsafe_allow_html=True
+    st.html(
+        f'<div class="urdu-box">{safe_output if safe_output else "یہاں اردو متن ظاہر ہوگا۔"}</div>'
     )
 
 
@@ -597,10 +588,14 @@ if convert_clicked:
 
 # ---------------- FOOTER ----------------
 
-st.markdown("""
+st.html("""
 <div class="footer">
-    <div>❤️ Developed by Muhammad Umair</div>
-    <div>BS Artificial Intelligence — IUB</div>
+
+    ❤️ Developed by Muhammad Umair<br>
+
+    BS Artificial Intelligence — IUB<br><br>
+
     <i>Innovation Today, Intelligence Tomorrow</i>
+
 </div>
-""", unsafe_allow_html=True)
+""")
