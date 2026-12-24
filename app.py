@@ -394,22 +394,28 @@ st.html("""
 
     <h1>Roman Urdu to Urdu Converter</h1>
 
-    <p>Convert Roman Urdu Text into Beautiful Urdu Script</p>
-
-    <span style="
-        display:inline-block;
-        background:#d9ae45;
-        color:#003d32;
-        padding:9px 24px;
-        border-radius:25px;
+    <p style="
+        font-size:22px;
         font-weight:900;
-        font-size:15px;">
-        AI PROJECT — NLP
-    </span>
+        color:#f3e5b5;">
+        Convert Roman Urdu Text into Beautiful Urdu Script
+    </p>
 
-    <h2>اردو</h2>
+    <h2 style="
+        font-size:38px;
+        font-weight:900;
+        color:#f3d77b;
+        margin-top:20px;">
+        اردو
+    </h2>
 
-    <p>Islamia University of Bahawalpur</p>
+    <p style="
+        font-size:25px;
+        font-weight:900;
+        color:#ffffff;
+        margin-top:12px;">
+        The Islamia University of Bahawalpur
+    </p>
 
 </div>
 """)
