@@ -235,12 +235,19 @@ st.markdown("""
 
 
 
+
 /* ================= CONVERTER HEADINGS ================= */
 
-.stSubheader {
-    color: #004b3b !important;
-    font-weight: bold !important;
+.stSubheader,
+.stSubheader p,
+[data-testid="stSubheader"],
+[data-testid="stSubheader"] p {
+    color: #B22222 !important;
+    -webkit-text-fill-color: #B22222 !important;
+    font-size: 24px !important;
+    font-weight: 900 !important;
 }
+
 
 
 /* ================= ROMAN URDU INPUT BOX ================= */
