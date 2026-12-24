@@ -5,25 +5,144 @@ import streamlit as st
 import torch
 
 from transformers import AutoTokenizer, AutoModelForCausalLM
+from peft import PeftModel
+
 
 # ---------------- PAGE CONFIG ----------------
+
 st.set_page_config(
     page_title="Roman Urdu to Urdu Converter",
     page_icon="🌙",
     layout="wide"
 )
 
+
+# ---------------- MODEL CONFIG ----------------
+
+BASE_MODEL = "narjisb99/qwen3-0.6b-roman-urdu-to-urdu"
+ADAPTER_PATH = "trained_model"
+
+
+@st.cache_resource
+def load_model():
+
+    tokenizer = AutoTokenizer.from_pretrained(ADAPTER_PATH)
+
+    base_model = AutoModelForCausalLM.from_pretrained(
+        BASE_MODEL,
+        torch_dtype=torch.float32,
+        low_cpu_mem_usage=True
+    )
+
+    model = PeftModel.from_pretrained(
+        base_model,
+        ADAPTER_PATH
+    )
+
+    model.eval()
+
+    return tokenizer, model
+
+
+# ---------------- TECHNICAL CORRECTIONS ----------------
+
+def correct_technical_terms(original, result):
+
+    terms = {
+        "artificial intelligence": "آرٹیفیشل انٹیلیجنس",
+        "machine learning": "مشین لرننگ",
+        "deep learning": "ڈیپ لرننگ",
+        "computer science": "کمپیوٹر سائنس",
+        "natural language processing": "نیچرل لینگویج پروسیسنگ",
+        "nlp": "این ایل پی",
+        "python": "پائتھن",
+        "programming": "پروگرامنگ",
+        "project": "پروجیکٹ",
+        "university": "یونیورسٹی",
+        "technology": "ٹیکنالوجی"
+    }
+
+    for english, urdu in terms.items():
+
+        pattern = r"(?<!\w)" + re.escape(english) + r"(?!\w)"
+
+        if re.search(pattern, original, flags=re.IGNORECASE):
+
+            result = re.sub(
+                r"افٹرینٹیل انگلیسی",
+                urdu,
+                result,
+                flags=re.IGNORECASE
+            ) if english == "artificial intelligence" else result
+
+            if english == "nlp":
+                result = result.replace("لن پروٹکس", urdu)
+
+            if english == "project":
+                result = result.replace("پروٹکس", urdu)
+
+    corrections = {
+        "محمد عمر": "محمد عمیر",
+        "کمپٹر": "کمپیوٹر",
+        "پارہنا": "پڑھنا",
+        "پڑہنا": "پڑھنا",
+        "یوونیورسٹی": "یونیورسٹی",
+        "پروسیگنگ": "پروسیسنگ"
+    }
+
+    for wrong, right in corrections.items():
+        result = result.replace(wrong, right)
+
+    return re.sub(r"\s+", " ", result).strip()
+
+
+# ---------------- CONVERSION FUNCTION ----------------
+
+def roman_to_urdu(text, tokenizer, model):
+
+    prompt = f"Roman Urdu: {text}\nUrdu:"
+
+    inputs = tokenizer(
+        prompt,
+        return_tensors="pt"
+    )
+
+    with torch.inference_mode():
+
+        outputs = model.generate(
+            **inputs,
+            max_new_tokens=128,
+            do_sample=False,
+            repetition_penalty=1.05,
+            pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=tokenizer.eos_token_id
+        )
+
+    generated = outputs[0][inputs["input_ids"].shape[1]:]
+
+    result = tokenizer.decode(
+        generated,
+        skip_special_tokens=True
+    ).strip()
+
+    return correct_technical_terms(text, result)
+
+
 # ---------------- CUSTOM DESIGN ----------------
+
 st.markdown("""
 <style>
+
 .stApp {
     background: linear-gradient(135deg, #f8f6ef, #edf4ed);
 }
+
 .main .block-container {
     max-width: 1200px;
     padding-top: 1.5rem;
     padding-bottom: 2rem;
 }
+
 .hero {
     background: linear-gradient(120deg, #003d32, #00634c);
     padding: 35px 25px;
@@ -33,42 +152,47 @@ st.markdown("""
     border-bottom: 4px solid #d9ae45;
     margin-bottom: 25px;
 }
+
 .hero h1 {
     color: white;
     font-size: 38px;
-    margin-bottom: 8px;
 }
+
 .hero p {
     color: #f3e5b5;
     font-size: 17px;
 }
+
 .project-card {
     background: white;
     border: 1px solid #c9d4cc;
     border-radius: 15px;
     padding: 22px;
-    box-shadow: 0 5px 15px rgba(0,0,0,.07);
     margin-bottom: 25px;
 }
+
 .section-title {
     background: linear-gradient(90deg, #004b3b, #08765a);
     color: white;
     padding: 13px 20px;
-    border-radius: 12px 12px 0 0;
+    border-radius: 12px;
     font-size: 22px;
     font-weight: bold;
 }
+
 .info-label {
     color: #087052;
     font-weight: bold;
     font-size: 14px;
 }
+
 .info-value {
     color: #172c27;
     font-weight: 600;
     font-size: 16px;
     margin-bottom: 14px;
 }
+
 .urdu-box {
     background: #e0f1e8;
     border: 1px solid #a5cfb8;
@@ -81,10 +205,12 @@ st.markdown("""
     text-align: right;
     overflow-wrap: anywhere;
 }
+
 .stTextArea textarea {
     border-radius: 12px !important;
     border: 1px solid #c5d0ca !important;
 }
+
 .stButton > button {
     background: linear-gradient(90deg, #08734e, #00513d);
     color: white;
@@ -93,11 +219,12 @@ st.markdown("""
     padding: 12px;
     font-weight: bold;
 }
+
 .stButton > button:hover {
     background: #003d32;
     color: #f5d77e;
-    border: 1px solid #d9ae45;
 }
+
 .footer {
     background: #003d32;
     color: white;
@@ -106,24 +233,35 @@ st.markdown("""
     text-align: center;
     margin-top: 30px;
 }
+
 </style>
 """, unsafe_allow_html=True)
 
+
 # ---------------- PROJECT HEADER ----------------
+
 st.markdown("""
 <div class="hero">
+
     <h1>Roman Urdu to Urdu Converter</h1>
+
     <p>Convert Roman Urdu Text into Beautiful Urdu Script</p>
+
     <span style="background:#d9ae45;color:#003d32;
     padding:7px 20px;border-radius:25px;font-weight:bold;">
     AI PROJECT — NLP
     </span>
+
     <h2 style="color:#f3d77b;margin-top:15px;">اردو</h2>
+
     <p>Islamia University of Bahawalpur</p>
+
 </div>
 """, unsafe_allow_html=True)
 
+
 # ---------------- PROJECT INFORMATION ----------------
+
 st.markdown(
     '<div class="section-title">🎓 Project Information</div>',
     unsafe_allow_html=True
@@ -131,7 +269,10 @@ st.markdown(
 
 st.markdown("""
 <div class="project-card">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;">
+
+<div style="display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;">
 
 <div>
 <div class="info-label">👤 Student Name</div>
@@ -154,143 +295,18 @@ st.markdown("""
 </div>
 
 </div>
+
 <hr>
+
 <div class="info-label">📚 Subject</div>
 <div class="info-value">Natural Language Processing (NLP)</div>
+
 </div>
 """, unsafe_allow_html=True)
 
-# ---------------- MODEL ----------------
-MODEL_ID = "narjisb99/qwen3-0.6b-roman-urdu-to-urdu"
-
-@st.cache_resource(show_spinner=False)
-def load_model():
-
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-
-    # Streamlit Cloud CPU configuration
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID,
-        dtype=torch.float16,
-        device_map={"": "cpu"},
-        low_cpu_mem_usage=True
-    )
-
-    model.eval()
-
-    return tokenizer, model
-
-# ---------------- TECHNICAL DICTIONARY ----------------
-TECHNICAL_DICTIONARY = {
-    "artificial intelligence": "آرٹیفیشل انٹیلیجنس",
-    "machine learning": "مشین لرننگ",
-    "deep learning": "ڈیپ لرننگ",
-    "computer science": "کمپیوٹر سائنس",
-    "natural language processing": "نیچرل لینگویج پروسیسنگ",
-    "python programming": "پائتھن پروگرامنگ",
-    "programming": "پروگرامنگ",
-    "university": "یونیورسٹی",
-    "presentation": "پریزنٹیشن",
-    "project": "پروجیکٹ",
-    "complete": "مکمل",
-    "karni": "کرنی",
-    "important": "اہم",
-    "teacher": "ٹیچر",
-    "student": "اسٹوڈنٹ",
-    "exam": "امتحان",
-    "technology": "ٹیکنالوجی",
-    "field": "فیلڈ",
-    "interest": "انٹرسٹ",
-    "python": "پائتھن",
-    "nlp": "این ایل پی",
-    "ai": "اے آئی"
-}
-
-# ---------------- CONVERSION FUNCTION ----------------
-def roman_to_urdu(text, tokenizer, model):
-
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "Convert the Roman Urdu text into Urdu script. "
-                "Return only the Urdu text, with no explanation."
-            )
-        },
-        {
-            "role": "user",
-            "content": text
-        }
-    ]
-
-    inputs = tokenizer.apply_chat_template(
-        messages,
-        add_generation_prompt=True,
-        tokenize=True,
-        return_dict=True,
-        return_tensors="pt",
-        enable_thinking=False
-    )
-
-    # Keep inputs on CPU
-    inputs = {
-        key: value.to("cpu")
-        for key, value in inputs.items()
-    }
-
-    with torch.inference_mode():
-        outputs = model.generate(
-            **inputs,
-            max_new_tokens=128,
-            do_sample=False,
-            use_cache=True
-        )
-
-    result = tokenizer.decode(
-        outputs[0][inputs["input_ids"].shape[-1]:],
-        skip_special_tokens=True
-    )
-
-    return result.strip()
-
-
-def hybrid_roman_to_urdu(text, tokenizer, model):
-
-    temp_text = text
-
-    for term in sorted(TECHNICAL_DICTIONARY, key=len, reverse=True):
-
-        pattern = r"(?<!\w)" + re.escape(term) + r"(?!\w)"
-
-        temp_text = re.sub(
-            pattern,
-            TECHNICAL_DICTIONARY[term],
-            temp_text,
-            flags=re.IGNORECASE
-        )
-
-    result = roman_to_urdu(temp_text, tokenizer, model)
-
-    corrections = {
-        "محمد عمر": "محمد عمیر",
-        "کمپٹر": "کمپیوٹر",
-        "پارہنا": "پڑھنا",
-        "پڑہنا": "پڑھنا",
-        "یوونیورسٹی": "یونیورسٹی",
-        "پروسیگنگ": "پروسیسنگ",
-        "پائٹھن": "پائتھن",
-        "آئی کا": "اے آئی کا",
-        "مری اپریکیٹ": "میرا پروجیکٹ",
-        "پریزنٹیشن کمپلیکٹ کارنی": "پریزنٹیشن مکمل کرنی"
-    }
-
-    for wrong, correct in corrections.items():
-        result = result.replace(wrong, correct)
-
-    return re.sub(r"\s+", " ", result).strip()
-
 
 # ---------------- SESSION STATE ----------------
+
 if "urdu_output" not in st.session_state:
     st.session_state.urdu_output = ""
 
@@ -304,6 +320,7 @@ def clear_fields():
 
 
 # ---------------- CONVERTER UI ----------------
+
 st.markdown(
     '<div class="section-title">✨ Roman Urdu Converter</div>',
     unsafe_allow_html=True
@@ -332,15 +349,15 @@ with col2:
     )
 
     st.markdown(
-        f'<div class="urdu-box">'
-        f'{safe_output if safe_output else "یہاں اردو متن ظاہر ہوگا۔"}'
-        f'</div>',
+        f'<div class="urdu-box">{safe_output if safe_output else "یہاں اردو متن ظاہر ہوگا۔"}</div>',
         unsafe_allow_html=True
     )
+
 
 st.write("")
 
 btn1, btn2, btn3 = st.columns([2, 1, 2])
+
 
 with btn1:
 
@@ -350,6 +367,7 @@ with btn1:
         type="primary"
     )
 
+
 with btn2:
 
     st.button(
@@ -357,6 +375,7 @@ with btn2:
         use_container_width=True,
         on_click=clear_fields
     )
+
 
 with btn3:
 
@@ -369,7 +388,9 @@ with btn3:
         disabled=not bool(st.session_state.urdu_output)
     )
 
+
 # ---------------- CONVERSION ACTION ----------------
+
 if convert_clicked:
 
     if not user_input.strip():
@@ -380,13 +401,11 @@ if convert_clicked:
 
         try:
 
-            with st.spinner(
-                "Loading AI model and converting text..."
-            ):
+            with st.spinner("Loading trained AI model and converting text..."):
 
                 tokenizer, model = load_model()
 
-                output = hybrid_roman_to_urdu(
+                output = roman_to_urdu(
                     user_input,
                     tokenizer,
                     model
@@ -400,15 +419,19 @@ if convert_clicked:
 
         except Exception as e:
 
-            st.error(
-                f"An error occurred: {type(e).__name__}: {e}"
-            )
+            st.error(f"An error occurred: {e}")
+
 
 # ---------------- FOOTER ----------------
+
 st.markdown("""
 <div class="footer">
+
     ❤️ Developed by Muhammad Umair<br>
+
     BS Artificial Intelligence — IUB<br><br>
+
     <i>Innovation Today, Intelligence Tomorrow</i>
+
 </div>
 """, unsafe_allow_html=True)

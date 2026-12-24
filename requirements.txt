@@ -7,3 +7,4 @@ torch==2.11.0+cpu
 transformers
 accelerate
 sentencepiece
+peft
