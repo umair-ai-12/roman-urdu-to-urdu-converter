@@ -1,3 +1,4 @@
+
 import re
 import html
 import streamlit as st
@@ -171,30 +172,46 @@ st.markdown("""
 /* PROJECT HEADER */
 
 .hero {
-    background: linear-gradient(120deg, #003d32, #00634c);
-    padding: 35px 25px;
-    border-radius: 20px;
+    background: linear-gradient(120deg, #002f26, #00634c);
+    padding: 42px 25px;
+    border-radius: 22px;
     text-align: center;
     color: #ffffff;
-    border-bottom: 4px solid #d9ae45;
-    margin-bottom: 25px;
-    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.15);
+    border-bottom: 5px solid #d9ae45;
+    margin-bottom: 28px;
+    box-shadow: 0 7px 20px rgba(0, 61, 50, 0.18);
 }
 
 .hero h1 {
     color: #ffffff !important;
-    font-size: 38px;
-    font-weight: bold;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
 }
 
 .hero p {
     color: #f3e5b5 !important;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 500;
 }
 
 .hero h2 {
     color: #f3d77b !important;
-    margin-top: 15px;
+    font-size: 30px;
+    margin-top: 18px;
+}
+
+
+/* SECTION TITLE */
+
+.section-title {
+    background: linear-gradient(90deg, #004b3b, #08765a);
+    color: #ffffff !important;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
 }
 
 
@@ -203,33 +220,35 @@ st.markdown("""
 .project-card {
     background: #ffffff;
     border: 1px solid #c9d4cc;
-    border-radius: 15px;
-    padding: 22px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 12px rgba(0, 61, 50, 0.07);
-}
-
-.section-title {
-    background: linear-gradient(90deg, #004b3b, #08765a);
-    color: #ffffff !important;
-    padding: 13px 20px;
-    border-radius: 12px;
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 18px;
+    border-left: 5px solid #087052;
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.09);
 }
 
 .info-label {
-    color: #087052 !important;
-    font-weight: bold;
-    font-size: 14px;
+    color: #00634c !important;
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 5px;
 }
 
 .info-value {
     color: #172c27 !important;
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 14px;
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+
+/* CONVERTER HEADINGS */
+
+.converter-heading {
+    color: #123B65 !important;
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 12px;
 }
 
 
@@ -322,22 +341,25 @@ st.markdown("""
 }
 
 
-/* FOOTER */
+/* DEVELOPER FOOTER */
 
 .footer {
-    background: linear-gradient(120deg, #003d32, #00634c);
+    background: linear-gradient(120deg, #002f26, #00634c);
     color: #ffffff !important;
-    padding: 22px;
-    border-radius: 12px;
+    padding: 28px 20px;
+    border-radius: 16px;
     text-align: center;
-    margin-top: 30px;
-    border-top: 3px solid #d9ae45;
-    font-size: 15px;
-    line-height: 1.8;
+    margin-top: 35px;
+    border-top: 4px solid #d9ae45;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 2;
+    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.15);
 }
 
 .footer i {
     color: #f3d77b !important;
+    font-size: 16px;
 }
 
 
@@ -361,6 +383,14 @@ st.markdown("""
         font-size: 17px !important;
     }
 
+    .converter-heading {
+        font-size: 21px;
+    }
+
+    .info-value {
+        font-size: 17px;
+    }
+
 }
 
 </style>
@@ -377,11 +407,12 @@ st.markdown("""
     <p>Convert Roman Urdu Text into Beautiful Urdu Script</p>
 
     <span style="background:#d9ae45;color:#003d32;
-    padding:7px 20px;border-radius:25px;font-weight:bold;">
+    padding:9px 24px;border-radius:25px;
+    font-weight:900;font-size:15px;">
     AI PROJECT — NLP
     </span>
 
-    <h2 style="color:#f3d77b;margin-top:15px;">اردو</h2>
+    <h2>اردو</h2>
 
     <p>Islamia University of Bahawalpur</p>
 
@@ -400,8 +431,8 @@ st.markdown("""
 <div class="project-card">
 
 <div style="display:grid;
-grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-gap:15px;">
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;">
 
 <div>
 <div class="info-label">👤 Student Name</div>
@@ -409,7 +440,7 @@ gap:15px;">
 </div>
 
 <div>
-<div class="info-label"># Registration Number</div>
+<div class="info-label">🆔 Registration Number</div>
 <div class="info-value">F24BARIN1M01151</div>
 </div>
 
@@ -425,7 +456,7 @@ gap:15px;">
 
 </div>
 
-<hr>
+<hr style="border:1px solid #dce5df; margin:15px 0;">
 
 <div class="info-label">📚 Subject</div>
 <div class="info-value">Natural Language Processing (NLP)</div>
@@ -461,7 +492,7 @@ col1, col2 = st.columns(2, gap="large")
 with col1:
 
     st.markdown(
-        '<h3 style="color:#123B65 !important; -webkit-text-fill-color:#123B65; font-weight:900; font-size:25px;">✍️ Enter Roman Urdu Text</h3>',
+        '<div class="converter-heading">✍️ Enter Roman Urdu Text</div>',
         unsafe_allow_html=True
     )
 
@@ -477,7 +508,7 @@ with col1:
 with col2:
 
     st.markdown(
-        '<h3 style="color:#123B65 !important; -webkit-text-fill-color:#123B65; font-weight:900; font-size:25px;">🌟 Converted Urdu Text</h3>',
+        '<div class="converter-heading">🌟 Converted Urdu Text</div>',
         unsafe_allow_html=True
     )
 
@@ -492,9 +523,6 @@ with col2:
 
 
 st.write("")
-
-
-# ---------------- BUTTONS ----------------
 
 btn1, btn2, btn3 = st.columns([2, 1, 2])
 
