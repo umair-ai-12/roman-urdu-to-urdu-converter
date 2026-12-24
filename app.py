@@ -52,52 +52,71 @@ def load_model():
 def correct_technical_terms(original, result):
 
     terms = {
-        "artificial intelligence": "آرٹیفیشل انٹیلیجنس",
-        "machine learning": "مشین لرننگ",
-        "deep learning": "ڈیپ لرننگ",
-        "computer science": "کمپیوٹر سائنس",
-        "natural language processing": "نیچرل لینگویج پروسیسنگ",
-        "nlp": "این ایل پی",
-        "python": "پائتھن",
-        "programming": "پروگرامنگ",
-        "project": "پروجیکٹ",
-        "university": "یونیورسٹی",
-        "technology": "ٹیکنالوجی"
+        "natural language processing": [
+            "نیشنل لینگ ورک",
+            "نیچرل لینگویج پروسیسنگ"
+        ],
+        "artificial intelligence": [
+            "افٹرینٹیل انیویٹ",
+            "افٹرینٹیل انگلیسی",
+            "آرٹیفیشل انٹیلیجنس"
+        ],
+        "machine learning": [
+            "مشین لرننگ"
+        ],
+        "deep learning": [
+            "ڈیپ لرننگ"
+        ],
+        "computer science": [
+            "کمپیوٹر سائنس"
+        ],
+        "nlp": [
+            "این ایل پی"
+        ],
+        "python": [
+            "پائتھن"
+        ],
+        "programming": [
+            "پروگرامنگ"
+        ],
+        "project": [
+            "پروجیکٹ"
+        ],
+        "university": [
+            "یونیورسٹی"
+        ],
+        "technology": [
+            "ٹیکنالوجی"
+        ]
     }
 
-    for english, urdu in terms.items():
+    for english, urdu_variants in terms.items():
 
-        pattern = r"(?<!\w)" + re.escape(english) + r"(?!\w)"
+        if re.search(
+            r"(?<!\w)" + re.escape(english) + r"(?!\w)",
+            original,
+            flags=re.IGNORECASE
+        ):
 
-        if re.search(pattern, original, flags=re.IGNORECASE):
-
-            result = re.sub(
-                r"افٹرینٹیل انگلیسی",
-                urdu,
-                result,
-                flags=re.IGNORECASE
-            ) if english == "artificial intelligence" else result
-
-            if english == "nlp":
-                result = result.replace("لن پروٹکس", urdu)
-
-            if english == "project":
-                result = result.replace("پروٹکس", urdu)
+            for wrong in urdu_variants[:-1]:
+                result = result.replace(wrong, urdu_variants[-1])
 
     corrections = {
-        "محمد عمر": "محمد عمیر",
+        "پروجکٹ": "پروجیکٹ",
+        "کر رہا ہو": "کر رہا ہوں",
+        "کر رہا ہں": "کر رہا ہوں",
         "کمپٹر": "کمپیوٹر",
         "پارہنا": "پڑھنا",
         "پڑہنا": "پڑھنا",
         "یوونیورسٹی": "یونیورسٹی",
-        "پروسیگنگ": "پروسیسنگ"
+        "پروسیگنگ": "پروسیسنگ",
+        "محمد عمر": "محمد عمیر"
     }
 
     for wrong, right in corrections.items():
         result = result.replace(wrong, right)
 
     return re.sub(r"\s+", " ", result).strip()
-
 
 # ---------------- CONVERSION FUNCTION ----------------
 
