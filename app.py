@@ -234,11 +234,21 @@ st.markdown("""
 }
 
 
+
 /* ================= CONVERTER HEADINGS ================= */
 
-.stSubheader {
-    color: #004b3b !important;
-    font-weight: bold !important;
+.stSubheader,
+[data-testid="stSubheader"] {
+    color: #003d32 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+/* Heading Text Visibility */
+.stSubheader *,
+[data-testid="stSubheader"] * {
+    color: #003d32 !important;
+    font-weight: 800 !important;
 }
 
 
