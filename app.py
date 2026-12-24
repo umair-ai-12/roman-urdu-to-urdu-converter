@@ -401,21 +401,24 @@ st.markdown("""
 
 st.markdown("""
 <div class="hero">
-
     <h1>Roman Urdu to Urdu Converter</h1>
 
     <p>Convert Roman Urdu Text into Beautiful Urdu Script</p>
 
-    <span style="background:#d9ae45;color:#003d32;
-    padding:9px 24px;border-radius:25px;
-    font-weight:900;font-size:15px;">
-    AI PROJECT — NLP
+    <span style="
+        display:inline-block;
+        background:#d9ae45;
+        color:#003d32;
+        padding:9px 24px;
+        border-radius:25px;
+        font-weight:900;
+        font-size:15px;">
+        AI PROJECT — NLP
     </span>
 
     <h2>اردو</h2>
 
     <p>Islamia University of Bahawalpur</p>
-
 </div>
 """, unsafe_allow_html=True)
 
@@ -430,36 +433,37 @@ st.markdown(
 st.markdown("""
 <div class="project-card">
 
-<div style="display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;">
+    <div style="
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:20px;">
 
-<div>
-<div class="info-label">👤 Student Name</div>
-<div class="info-value">Muhammad Umair</div>
-</div>
+        <div>
+            <div class="info-label">👤 Student Name</div>
+            <div class="info-value">Muhammad Umair</div>
+        </div>
 
-<div>
-<div class="info-label">🆔 Registration Number</div>
-<div class="info-value">F24BARIN1M01151</div>
-</div>
+        <div>
+            <div class="info-label">🆔 Registration Number</div>
+            <div class="info-value">F24BARIN1M01151</div>
+        </div>
 
-<div>
-<div class="info-label">🏛️ Department</div>
-<div class="info-value">Artificial Intelligence</div>
-</div>
+        <div>
+            <div class="info-label">🏛️ Department</div>
+            <div class="info-value">Artificial Intelligence</div>
+        </div>
 
-<div>
-<div class="info-label">👨‍🏫 Submitted To</div>
-<div class="info-value">Mr. Muhammad Mohsin Abbas</div>
-</div>
+        <div>
+            <div class="info-label">👨‍🏫 Submitted To</div>
+            <div class="info-value">Mr. Muhammad Mohsin Abbas</div>
+        </div>
 
-</div>
+    </div>
 
-<hr style="border:1px solid #dce5df; margin:15px 0;">
+    <hr style="border:1px solid #dce5df; margin:15px 0;">
 
-<div class="info-label">📚 Subject</div>
-<div class="info-value">Natural Language Processing (NLP)</div>
+    <div class="info-label">📚 Subject</div>
+    <div class="info-value">Natural Language Processing (NLP)</div>
 
 </div>
 """, unsafe_allow_html=True)
@@ -595,12 +599,8 @@ if convert_clicked:
 
 st.markdown("""
 <div class="footer">
-
-    ❤️ Developed by Muhammad Umair<br>
-
-    BS Artificial Intelligence — IUB<br><br>
-
+    <div>❤️ Developed by Muhammad Umair</div>
+    <div>BS Artificial Intelligence — IUB</div>
     <i>Innovation Today, Intelligence Tomorrow</i>
-
 </div>
 """, unsafe_allow_html=True)
