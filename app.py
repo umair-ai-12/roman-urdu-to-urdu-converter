@@ -26,7 +26,7 @@ ADAPTER_PATH = "trained_model"
 @st.cache_resource
 def load_model():
 
-    tokenizer = AutoTokenizer.from_pretrained(ADAPTER_PATH)
+    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)
 
     base_model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
