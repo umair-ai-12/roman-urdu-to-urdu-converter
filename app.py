@@ -1,4 +1,4 @@
-
+```python
 import re
 import html
 import streamlit as st
@@ -118,6 +118,7 @@ def correct_technical_terms(original, result):
 
     return re.sub(r"\s+", " ", result).strip()
 
+
 # ---------------- CONVERSION FUNCTION ----------------
 
 def roman_to_urdu(text, tokenizer, model):
@@ -150,13 +151,12 @@ def roman_to_urdu(text, tokenizer, model):
     return correct_technical_terms(text, result)
 
 
-
 # ---------------- CUSTOM DESIGN ----------------
 
 st.markdown("""
 <style>
 
-/* ================= MAIN BACKGROUND ================= */
+/* MAIN BACKGROUND */
 
 .stApp {
     background: linear-gradient(135deg, #f8f6ef, #edf4ed);
@@ -169,7 +169,7 @@ st.markdown("""
 }
 
 
-/* ================= PROJECT HEADER ================= */
+/* PROJECT HEADER */
 
 .hero {
     background: linear-gradient(120deg, #003d32, #00634c);
@@ -199,7 +199,7 @@ st.markdown("""
 }
 
 
-/* ================= PROJECT INFORMATION ================= */
+/* PROJECT INFORMATION */
 
 .project-card {
     background: #ffffff;
@@ -234,23 +234,7 @@ st.markdown("""
 }
 
 
-
-
-/* ================= CONVERTER HEADINGS ================= */
-
-.stSubheader,
-.stSubheader p,
-[data-testid="stSubheader"],
-[data-testid="stSubheader"] p {
-    color: #B22222 !important;
-    -webkit-text-fill-color: #B22222 !important;
-    font-size: 24px !important;
-    font-weight: 900 !important;
-}
-
-
-
-/* ================= ROMAN URDU INPUT BOX ================= */
+/* ROMAN URDU INPUT BOX */
 
 .stTextArea textarea {
     background-color: #e0f1e8 !important;
@@ -265,15 +249,11 @@ st.markdown("""
     caret-color: #003d32 !important;
 }
 
-/* Input Placeholder */
-
 .stTextArea textarea::placeholder {
     color: #527466 !important;
     -webkit-text-fill-color: #527466 !important;
     opacity: 1 !important;
 }
-
-/* Input Focus */
 
 .stTextArea textarea:focus {
     background-color: #f0faf3 !important;
@@ -282,7 +262,7 @@ st.markdown("""
 }
 
 
-/* ================= CONVERTED URDU OUTPUT BOX ================= */
+/* CONVERTED URDU OUTPUT BOX */
 
 .urdu-box {
     background: #fff1c9 !important;
@@ -301,7 +281,7 @@ st.markdown("""
 }
 
 
-/* ================= CONVERT BUTTON ================= */
+/* CONVERT BUTTON */
 
 .stButton > button {
     background: linear-gradient(90deg, #08734e, #00513d) !important;
@@ -320,7 +300,7 @@ st.markdown("""
 }
 
 
-/* ================= DOWNLOAD BUTTON ================= */
+/* DOWNLOAD BUTTON */
 
 .stDownloadButton > button {
     background: #d9ae45 !important;
@@ -336,14 +316,14 @@ st.markdown("""
 }
 
 
-/* ================= ALERT MESSAGES ================= */
+/* ALERT MESSAGES */
 
 .stAlert {
     border-radius: 12px !important;
 }
 
 
-/* ================= FOOTER ================= */
+/* FOOTER */
 
 .footer {
     background: linear-gradient(120deg, #003d32, #00634c);
@@ -362,7 +342,7 @@ st.markdown("""
 }
 
 
-/* ================= RESPONSIVE DESIGN ================= */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
@@ -386,7 +366,6 @@ st.markdown("""
 
 </style>
 """, unsafe_allow_html=True)
-
 
 
 # ---------------- PROJECT HEADER ----------------
@@ -479,9 +458,13 @@ st.markdown(
 
 col1, col2 = st.columns(2, gap="large")
 
+
 with col1:
 
-    st.subheader("✍️ Enter Roman Urdu Text")
+    st.markdown(
+        '<h3 style="color:#B22222 !important; font-weight:900; font-size:25px;">✍️ Enter Roman Urdu Text</h3>',
+        unsafe_allow_html=True
+    )
 
     user_input = st.text_area(
         "Roman Urdu Input",
@@ -491,9 +474,13 @@ with col1:
         label_visibility="collapsed"
     )
 
+
 with col2:
 
-    st.subheader("🌟 Converted Urdu Text")
+    st.markdown(
+        '<h3 style="color:#B22222 !important; font-weight:900; font-size:25px;">🌟 Converted Urdu Text</h3>',
+        unsafe_allow_html=True
+    )
 
     safe_output = html.escape(
         st.session_state.urdu_output
@@ -506,6 +493,9 @@ with col2:
 
 
 st.write("")
+
+
+# ---------------- BUTTONS ----------------
 
 btn1, btn2, btn3 = st.columns([2, 1, 2])
 
@@ -573,6 +563,7 @@ if convert_clicked:
             st.error(f"An error occurred: {e}")
             st.exception(e)
 
+
 # ---------------- FOOTER ----------------
 
 st.markdown("""
@@ -586,3 +577,4 @@ st.markdown("""
 
 </div>
 """, unsafe_allow_html=True)
+```
