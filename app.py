@@ -150,10 +150,13 @@ def roman_to_urdu(text, tokenizer, model):
     return correct_technical_terms(text, result)
 
 
+
 # ---------------- CUSTOM DESIGN ----------------
 
 st.markdown("""
 <style>
+
+/* ================= MAIN BACKGROUND ================= */
 
 .stApp {
     background: linear-gradient(135deg, #f8f6ef, #edf4ed);
@@ -165,99 +168,217 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
+
+/* ================= PROJECT HEADER ================= */
+
 .hero {
     background: linear-gradient(120deg, #003d32, #00634c);
     padding: 35px 25px;
     border-radius: 20px;
     text-align: center;
-    color: white;
+    color: #ffffff;
     border-bottom: 4px solid #d9ae45;
     margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0, 61, 50, 0.15);
 }
 
 .hero h1 {
-    color: white;
+    color: #ffffff !important;
     font-size: 38px;
+    font-weight: bold;
 }
 
 .hero p {
-    color: #f3e5b5;
+    color: #f3e5b5 !important;
     font-size: 17px;
 }
 
+.hero h2 {
+    color: #f3d77b !important;
+    margin-top: 15px;
+}
+
+
+/* ================= PROJECT INFORMATION ================= */
+
 .project-card {
-    background: white;
+    background: #ffffff;
     border: 1px solid #c9d4cc;
     border-radius: 15px;
     padding: 22px;
     margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 61, 50, 0.07);
 }
 
 .section-title {
     background: linear-gradient(90deg, #004b3b, #08765a);
-    color: white;
+    color: #ffffff !important;
     padding: 13px 20px;
     border-radius: 12px;
     font-size: 22px;
     font-weight: bold;
+    margin-bottom: 18px;
 }
 
 .info-label {
-    color: #087052;
+    color: #087052 !important;
     font-weight: bold;
     font-size: 14px;
 }
 
 .info-value {
-    color: #172c27;
+    color: #172c27 !important;
     font-weight: 600;
     font-size: 16px;
     margin-bottom: 14px;
 }
 
+
+/* ================= CONVERTER HEADINGS ================= */
+
+.stSubheader {
+    color: #004b3b !important;
+    font-weight: bold !important;
+}
+
+
+/* ================= ROMAN URDU INPUT BOX ================= */
+
+.stTextArea textarea {
+    background-color: #e0f1e8 !important;
+    color: #003d32 !important;
+    -webkit-text-fill-color: #003d32 !important;
+    border: 2px solid #70aa8a !important;
+    border-radius: 12px !important;
+    font-size: 19px !important;
+    font-weight: 500 !important;
+    padding: 14px !important;
+    opacity: 1 !important;
+    caret-color: #003d32 !important;
+}
+
+/* Input Placeholder */
+
+.stTextArea textarea::placeholder {
+    color: #527466 !important;
+    -webkit-text-fill-color: #527466 !important;
+    opacity: 1 !important;
+}
+
+/* Input Focus */
+
+.stTextArea textarea:focus {
+    background-color: #f0faf3 !important;
+    border: 2px solid #08734e !important;
+    box-shadow: 0 0 0 2px rgba(8, 115, 78, 0.15) !important;
+}
+
+
+/* ================= CONVERTED URDU OUTPUT BOX ================= */
+
 .urdu-box {
-    background: #e0f1e8;
-    border: 1px solid #a5cfb8;
+    background: #fff1c9 !important;
+    border: 2px solid #d9ae45 !important;
     border-radius: 12px;
     padding: 20px;
     min-height: 150px;
-    color: #004b3b;
-    font-size: 25px;
+    color: #493300 !important;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 2;
     direction: rtl;
     text-align: right;
     overflow-wrap: anywhere;
+    box-shadow: 0 4px 12px rgba(100, 75, 0, 0.08);
 }
 
-.stTextArea textarea {
-    border-radius: 12px !important;
-    border: 1px solid #c5d0ca !important;
-}
+
+/* ================= CONVERT BUTTON ================= */
 
 .stButton > button {
-    background: linear-gradient(90deg, #08734e, #00513d);
-    color: white;
-    border-radius: 12px;
-    border: none;
-    padding: 12px;
-    font-weight: bold;
+    background: linear-gradient(90deg, #08734e, #00513d) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    border: none !important;
+    padding: 12px !important;
+    font-weight: bold !important;
+    transition: 0.3s ease;
 }
 
 .stButton > button:hover {
-    background: #003d32;
-    color: #f5d77e;
+    background: #003d32 !important;
+    color: #f5d77e !important;
+    border: 1px solid #d9ae45 !important;
 }
 
+
+/* ================= DOWNLOAD BUTTON ================= */
+
+.stDownloadButton > button {
+    background: #d9ae45 !important;
+    color: #003d32 !important;
+    border-radius: 12px !important;
+    border: none !important;
+    font-weight: bold !important;
+}
+
+.stDownloadButton > button:hover {
+    background: #c49a32 !important;
+    color: #ffffff !important;
+}
+
+
+/* ================= ALERT MESSAGES ================= */
+
+.stAlert {
+    border-radius: 12px !important;
+}
+
+
+/* ================= FOOTER ================= */
+
 .footer {
-    background: #003d32;
-    color: white;
-    padding: 18px;
+    background: linear-gradient(120deg, #003d32, #00634c);
+    color: #ffffff !important;
+    padding: 22px;
     border-radius: 12px;
     text-align: center;
     margin-top: 30px;
+    border-top: 3px solid #d9ae45;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.footer i {
+    color: #f3d77b !important;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero {
+        padding: 25px 15px;
+    }
+
+    .urdu-box {
+        font-size: 23px;
+    }
+
+    .stTextArea textarea {
+        font-size: 17px !important;
+    }
+
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 
 # ---------------- PROJECT HEADER ----------------
